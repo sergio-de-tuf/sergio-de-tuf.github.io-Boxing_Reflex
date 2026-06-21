@@ -33,15 +33,20 @@ body {
   min-height: 100dvh;
   color: var(--color-text);
   background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(230, 57, 70, 0.18), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(244, 196, 48, 0.06), transparent),
+    radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      rgba(230, 57, 70, 0.18),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 100% 100%,
+      rgba(244, 196, 48, 0.06),
+      transparent
+    ),
     var(--color-bg);
   transition: background-color var(--transition-fast);
-  padding:
-    calc(1rem + var(--safe-top))
-    calc(1rem + var(--safe-right))
-    calc(1rem + var(--safe-bottom))
-    calc(1rem + var(--safe-left));
+  padding: calc(1rem + var(--safe-top)) calc(1rem + var(--safe-right))
+    calc(1rem + var(--safe-bottom)) calc(1rem + var(--safe-left));
 }
 
 body.signal-active {
@@ -50,7 +55,11 @@ body.signal-active {
 
 body.state-resting {
   background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 197, 94, 0.12), transparent),
+    radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      rgba(34, 197, 94, 0.12),
+      transparent
+    ),
     var(--color-bg);
 }
 
@@ -83,7 +92,9 @@ body.state-resting {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   z-index: 100;
@@ -135,7 +146,6 @@ body.state-resting {
   width: 2rem;
   height: 2rem;
   background: none;
-  
   border: 1px solid var(--color-border);
   color: var(--color-text);
   border-radius: var(--radius-md);
@@ -144,7 +154,9 @@ body.state-resting {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .popup-close-btn:hover {
@@ -189,7 +201,11 @@ body.state-resting {
   font-size: clamp(2.2rem, 7.33vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  background: linear-gradient(135deg, var(--color-text) 0%, var(--color-gold) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-text) 0%,
+    var(--color-gold) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -281,7 +297,9 @@ input[type="number"] {
   background: var(--color-bg-elevated);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
   -moz-appearance: textfield;
   appearance: textfield;
 }
@@ -331,7 +349,11 @@ input[type="number"]:focus {
 }
 
 .btn--primary:hover {
-  background: linear-gradient(135deg, var(--color-accent-hover) 0%, var(--color-accent) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-hover) 0%,
+    var(--color-accent) 100%
+  );
 }
 
 .btn--danger {
@@ -398,7 +420,9 @@ body.signal-active .status {
   height: 0.5rem;
   border-radius: 50%;
   background: var(--color-border);
-  transition: background-color var(--transition-normal), transform var(--transition-normal);
+  transition:
+    background-color var(--transition-normal),
+    transform var(--transition-normal);
 }
 
 .round-dot.active {
@@ -461,11 +485,12 @@ body.state-paused .status {
 }
 
 @keyframes pausePulse {
-  0%, 100% { 
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
-  50% { 
+  50% {
     opacity: 0.6;
     transform: scale(0.98);
   }
@@ -476,11 +501,16 @@ body.state-paused .timer-wrap {
 }
 
 @keyframes pauseBorderPulse {
-  0%, 100% {
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--color-border);
+  0%,
+  100% {
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 0 0 1px var(--color-border);
   }
   50% {
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 2px var(--color-gold);
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 0 0 2px var(--color-gold);
   }
 }
 
@@ -500,7 +530,7 @@ body.state-paused .card {
 }
 
 .start-btn::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;
@@ -509,7 +539,9 @@ body.state-paused .card {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.2);
   transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
+  transition:
+    width 0.6s,
+    height 0.6s;
 }
 
 .start-btn:active::before {
@@ -533,7 +565,7 @@ body.state-finished .start-btn {
   .button-group {
     gap: 0.5rem;
   }
-  
+
   .button-group .btn {
     padding: 0.75rem 1rem;
     font-size: 0.9375rem;
@@ -552,11 +584,8 @@ body.state-finished .start-btn {
   }
 
   body {
-    padding:
-      calc(2rem + var(--safe-top))
-      calc(1.5rem + var(--safe-right))
-      calc(2rem + var(--safe-bottom))
-      calc(1.5rem + var(--safe-left));
+    padding: calc(2rem + var(--safe-top)) calc(1.5rem + var(--safe-right))
+      calc(2rem + var(--safe-bottom)) calc(1.5rem + var(--safe-left));
   }
 }
 
